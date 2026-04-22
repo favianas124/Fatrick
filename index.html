@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Favitrick 💖</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(to right, #ff9a9e, #fad0c4);
+    overflow: hidden;
+  }
+
+  .quiz {
+    background: white;
+    padding: 25px;
+    margin: 80px auto;
+    width: 320px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(255,0,100,0.3);
+  }
+
+  h2 {
+    color: #ff1493;
+  }
+
+  button {
+    display: block;
+    margin: 8px auto;
+    padding: 12px;
+    width: 85%;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: #ff69b4;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #ff1493;
+    transform: scale(1.05);
+  }
+
+  .heart {
+    position: fixed;
+    color: rgba(255, 20, 147, 0.6);
+    font-size: 20px;
+    animation: subir 5s linear infinite;
+  }
+
+  @keyframes subir {
+    0% {transform: translateY(100vh); opacity: 1;}
+    100% {transform: translateY(-10vh); opacity: 0;}
+  }
+</style>
+
+</head>
+
+<body>
+
+<div class="quiz">
+  <h2 id="pergunta"></h2>
+  <div id="respostas"></div>
+</div>
+
+<script>
+let nome = prompt("Digite seu nome 💕");
+let pontos = 0;
+let atual = 0;
+
+const perguntas = [
+
+{
+  pergunta: nome + ", você ama a Favi? 💖",
+  respostas: ["Sim", "Não"],
+  acao: function(resposta){
+    if(resposta === "Sim"){
+      pontos++;
+      proxima();
+    } else {
+      let certeza = confirm("Tem certeza disso? 😢");
+      if(certeza){
+        proxima();
+      }
+    }
+  }
+},
+
+{
+  pergunta: "Você gosta de cachorros? 🐶",
+  respostas: ["Sim", "Não"],
+  acao: function(resposta){
+    if(resposta === "Sim"){
+      pontos++;
+    } else {
+      alert("Mentiu 😤");
+    }
+    proxima();
+  }
+},
+
+{
+  pergunta: "Você quer casar comigo? 💍",
+  respostas: ["Sim", "Não"],
+  acao: function(resposta){
+    if(resposta === "Sim"){
+      pontos++;
+      proxima();
+    } else {
+      alert("Resposta inválida 😡");
+    }
+  }
+},
+
+{
+  pergunta: "Você aceita casar com a Favi, ter 2 filhos e 3 cachorros? 🏡🐶",
+  respostas: ["Sim","Com certeza","Não","Claro","Óbvio","Seria um prazer"],
+  acao: function(resposta){
+    if(resposta === "Não"){
+      let motivo = prompt("Justifique sua resposta 😤");
+      alert("Resposta incorreta 😡");
+    } else {
+      pontos++;
+    }
+    proxima();
+  }
+}
+
+];
+
+function mostrarPergunta(){
+  const p = perguntas[atual];
+  document.getElementById("pergunta").innerText = p.pergunta;
+
+  const div = document.getElementById("respostas");
+  div.innerHTML = "";
+
+  p.respostas.forEach(resposta => {
+    const btn = document.createElement("button");
+    btn.innerText = resposta;
+    btn.onclick = () => p.acao(resposta);
+    div.appendChild(btn);
+  });
+}
+
+function proxima(){
+  atual++;
+  if(atual < perguntas.length){
+    mostrarPergunta();
+  } else {
+    document.querySelector(".quiz").innerHTML =
+      "<h2>" + nome + ", você fez " + pontos + " pontos 💖<br><br>Resultado: Você ama a Favi 😍</h2>";
+  }
+}
+
+mostrarPergunta();
+
+function criarCoracao(){
+  const coracao = document.createElement("div");
+  coracao.classList.add("heart");
+  coracao.innerText = "💖";
+  coracao.style.left = Math.random() * 100 + "vw";
+  coracao.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(coracao);
+
+  setTimeout(() => {
+    coracao.remove();
+  }, 5000);
+}
+
+setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html>
